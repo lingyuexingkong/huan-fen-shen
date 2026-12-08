@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "换分身",
+  "version": "0.1.0",
+  "description": "大模型对话上下文接力系统",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "https://*.chatglm.cn/*",
+    "https://open.bigmodel.cn/*",
+    "https://api.siliconflow.cn/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "popup.html",
+  "content_scripts": [
+    {
+      "matches": ["https://*.chatglm.cn/*"],
+      "js": ["content_monitor.js", "content_ui.js", "switcher.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
